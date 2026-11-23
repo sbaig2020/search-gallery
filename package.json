@@ -34,7 +34,9 @@
     "ios": "expo start --ios",
     "gen:engine": "node scripts/generate-engine-source.mjs",
     "typecheck": "tsc --noEmit",
-    "build:apk": "npx eas-cli@latest build -p android --profile preview"
+    "build:apk": "npx eas-cli@latest build -p android --profile preview",
+    "build:ios": "npx eas-cli@latest build -p ios --profile preview",
+    "build:ios-sim": "npx eas-cli@latest build -p ios --profile ios-simulator"
   },
   "private": true
 }

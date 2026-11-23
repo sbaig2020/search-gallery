@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { presentPermissionsPicker } from 'expo-media-library';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { EngineStatus } from '../components/EngineStatus';
 import { useMirage } from '../engine/MirageEngine';
@@ -25,6 +26,7 @@ export default function LibraryScreen() {
   const [maxSide, setMaxSide] = useState(1024);
   const [batch, setBatch] = useState(100);
   const [note, setNote] = useState<string | null>(null);
+  const [limited, setLimited] = useState(false);
   const ready = engine.stage === 'ready';
 
   useEffect(() => {
@@ -42,6 +44,7 @@ export default function LibraryScreen() {
         setNote('Photo access was denied. Use “Pick photos” instead, or allow access in Settings.');
         return;
       }
+      setLimited(access === 'limited');
       setNote(
         items.length === 0
           ? 'Every photo this app can see is already indexed.'
@@ -98,6 +101,15 @@ export default function LibraryScreen() {
           <Btn label="Pick photos" onPress={pick} disabled={!ready || job.running} t={t} />
         </View>
         {note ? <Text style={[styles.help, { color: t.textMuted }]}>{note}</Text> : null}
+        {limited ? (
+          // iOS 14+ / Android 14+: the user shared only some photos; let them share more.
+          <Btn
+            label="Allow more photos"
+            onPress={() => presentPermissionsPicker(['photo']).catch(() => undefined)}
+            disabled={job.running || (Platform.OS === 'android' && Number(Platform.Version) < 34)}
+            t={t}
+          />
+        ) : null}
       </Section>
 
       {job.total > 0 ? (

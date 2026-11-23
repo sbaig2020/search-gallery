@@ -50,6 +50,15 @@ Use LAN mode, not `--tunnel`, so the model isn't sent over the internet.
 
 > In Expo Go, Android may not grant full gallery access. If **Scan gallery** is refused, use **Pick photos**: the system picker works everywhere. The APK has full gallery scanning.
 
+## iOS
+
+The same code runs on iOS: WKWebView supports WebAssembly, and gallery access works in Expo Go on iOS.
+
+- **Test on an iPhone:** install Expo Go from the App Store and scan the `npx expo start` QR code with the Camera app.
+- **Simulator build (needs a Mac to run):** `npm run build:ios-sim`.
+- **Installable build for real iPhones:** `npm run build:ios`. This needs an Apple Developer account ($99/yr) and each test iPhone registered for ad-hoc distribution, or TestFlight. Apple doesn't allow sideloading like an APK.
+- If you only share some photos (iOS 14+ "Limited access"), **Allow more photos** on the Index screen lets you add more.
+
 ## Build the APK
 
 **Option A: GitHub Actions (no account needed).** Every push runs `.github/workflows/android-apk.yml`.

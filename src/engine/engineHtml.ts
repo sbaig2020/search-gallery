@@ -77,7 +77,8 @@ const BRIDGE = String.raw`
     weightsChunk: function (a) { return b64ToBytes(a.b64, M.HEAPU8, weightsPtr + a.offset); },
     load: function () {
       var t0 = performance.now();
-      var rc = M.ccall('cactus_load', 'number', ['number', 'number'], [weightsPtr, weightsSize]);
+      // cactus_load(ptr: i32, size: i64): wasm i64 params must be BigInt (WebKit throws on a Number).
+      var rc = M._cactus_load(weightsPtr, BigInt(weightsSize));
       if (rc < 0) throw new Error('cactus_load failed (' + rc + '): ' + lastError());
       var models = M.ccall('cactus_models', 'number', [], []);
       if (!(models & 4)) throw new Error('archive is not a Mirage vision model (models=' + models + ')');

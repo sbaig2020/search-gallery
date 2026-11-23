@@ -61,12 +61,12 @@ export default function SearchScreen() {
             {job.running ? ` · indexing ${job.done}/${job.total}` : ''}
           </Text>
           <Link href="/library" asChild>
-            <Pressable style={[styles.btn, { backgroundColor: t.accent }]}>
+            <Pressable style={StyleSheet.flatten([styles.btn, { backgroundColor: t.accent }])}>
               <Text style={{ color: t.accentText, fontWeight: '600' }}>+ Index</Text>
             </Pressable>
           </Link>
           <Link href="/stats" asChild>
-            <Pressable style={[styles.btn, { backgroundColor: t.surfaceAlt }]}>
+            <Pressable style={StyleSheet.flatten([styles.btn, { backgroundColor: t.surfaceAlt }])}>
               <Text style={{ color: t.text, fontWeight: '600' }}>Performance</Text>
             </Pressable>
           </Link>
